@@ -1,0 +1,63 @@
+# Install
+
+## VirtualBox and VMs
+> VM is not Real Machine
+
+You can use Virtual machines in order to test easily your plugin.
+
+## Sonar configuration
+The Plug-in Frama-C required the default Sonar configuration.
+
+## Deploy & Run
+> Deploy plugin into sonar and use it
+
+Required:
+* JDK 8 installed
+* SonarQube installed
+* Sonar-Scanner installed
+* Frama-C installed
+* Plugin sonar-frama-c-plugin.jar 
+
+Deploy plugin:
+1. Copy plugin jar from /target to /opt/sonar/extensions/plugins
+2. Restart sonar service: service sonar restart
+3. Verify the sonar logs: tail -f /opt/sonar/logs/web.log
+
+Test plugin with sonar-scanner:
+1. Copy IT tests from sonar-frama-c-plugin/src/test/resources/it to a test directory
+2. Got into the test directory and select a project sub=directory (/metrics)
+3. Run sonar-scanner on it: /opt/sonar-scanner/bin/sonar-scanner
+4. Wait sonar-scanner message: EXECUTION SUCCESS
+5. Open sonar web server page: https://localhost:9000 same project name "sonar.projectName" defined into sonar project properties file: /metrics/sonar-project.properties, 
+
+# Prepare Frama-C project
+
+## Run Frama-C on project
+
+For all project source files, run:
+`frama-c -metric -val <source_file.c> > ./<report_dir>/source_file.res.out>`
+
+Where:
+ - The parameter `-metric` produce global metrics output
+ - The parameter `-val` produce a Frama-C value analysis
+ - The source file `<source_file.c>` shall have for extension ***.c** or ***.i**
+ - The sub-directory `<report_dir>` is used to store Frama-C stdout stream
+ - The Frama-C standard output stream shall be stored into a report file with the same name as the source file and a specific extension name `res.out`
+
+## Configure sonar-scanner 
+
+    sonar.projectKey=fr.cnes.framac:framac-metrics-sq-scanner
+    sonar.projectName=Frama-C :: IT Syntax :: SonarQube Scanner
+    sonar.projectVersion=1.1
+    # Comma-separated paths to directories with sources (required)
+    sonar.sources=.
+    # Tells SonarQube where the frama-C analysis reports are
+    sonar.framac.reportsPath=oracle
+    # Encoding of the source files
+    sonar.sourceEncoding=UTF-8
+
+# Slideshow
+
+## Plug-in presentation
+The first Plug-In presentation at CNES 09/01/2017:
+[https:github.com/CfrancCyrille/sonar-frama-c-plugin/documentation/presentation.pdf](https:github.com/CfrancCyrille/sonar-frama-c-plugin/documentation/presentation.pdf)
