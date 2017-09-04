@@ -60,4 +60,4 @@ Where:
 
 ## Plug-in presentation
 The first Plug-In presentation at CNES 09/01/2017:
-<https:github.com/dupuisa/sonar-frama-c-plugin/documentation/presentation.pdf>
+[presentation.pdf](https://github.com/dupuisa/sonar-frama-c-plugin/blob/master/documentation/presentation.pdf)
