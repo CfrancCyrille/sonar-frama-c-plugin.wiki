@@ -3,6 +3,15 @@
 ## VirtualBox and VMs
 > VM Is Not Real Machine
 
+To have a perfect network configuration: 
+- Open the virtual machine "Settings" in VirtualBox. 
+- Go to "Network" section on the left pane.
+- Select "Adapter 1" menu on right pane.0
+- Check "Enable Network Adapter".
+- Set "Attached to: Bridged Adapter".
+- In "name", select then Network Interface connected to Internet.
+- Click on "OK" button.
+
 You can use Virtual machines in order to test easily your plugin.
 
 ## Sonar configuration
