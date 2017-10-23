@@ -20,13 +20,13 @@ Required:
 
 Deploy plugin:
 1. Copy plugin jar from /target to /opt/sonar/extensions/plugins
-2. Restart sonar service: service sonar restart
-3. Verify the sonar logs: tail -f /opt/sonar/logs/web.log
+2. Restart sonar service: "service sonar-6.4 restart" or "sonar-6.4 restart"
+3. Verify the sonar logs: tail -f /opt/sonar/sonarqube-6.4/logs/web.log
 
 Test plugin with sonar-scanner:
 1. Copy IT tests from sonar-frama-c-plugin/src/test/resources/it to a test directory
-2. Got into the test directory and select a project sub=directory (/metrics)
-3. Run sonar-scanner on it: /opt/sonar-scanner/bin/sonar-scanner
+2. Got into the test directory and select a project sub=directory (/mnt/Share/metrics)
+3. Run sonar-scanner on it: "/opt/sonar-scanner/bin/sonar-scanner" or "sonar-scanner"
 4. Wait sonar-scanner message: EXECUTION SUCCESS
 5. Open sonar web server page: https://localhost:9000 same project name "sonar.projectName" defined into sonar project properties file: /metrics/sonar-project.properties, 
 
