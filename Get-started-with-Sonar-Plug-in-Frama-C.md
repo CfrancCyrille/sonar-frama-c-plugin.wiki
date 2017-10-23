@@ -1,7 +1,7 @@
 # Install
 
 ## VirtualBox and VMs
-> VM is not Real Machine
+> VM Is Not Real Machine
 
 You can use Virtual machines in order to test easily your plugin.
 
