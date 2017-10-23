@@ -26,6 +26,18 @@ Required:
 * Sonar-Scanner installed
 * Frama-C installed
 * Plugin sonar-frama-c-plugin.jar 
+* Samba (required if plugin must be upload from a remote host, like Windows 10 for example)
+
+Samba configuration:
+* Create a shared repository on the server which contains uploaded files.
+* Set the new repository writeable (chmod 777 /path/of/the/new/repository)
+* Add this lines at the end of samba configuration file (/etc/samba/smb.conf)
+[reposhare]
+    path = /path/of/the/new/repository
+    browseable = Yes
+    writeable = Yes
+* Add a new samba user (smbpasswd -a newuser)
+* Restart samba (service smb restart && service nmb restart)
 
 Deploy plugin:
 1. Copy plugin jar from /target to /opt/sonar/extensions/plugins
